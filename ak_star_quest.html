@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#10152d">
+<title>AK Star Quest — AK Productions</title>
+<style>
+:root{--gold:#ffd76a;--cyan:#70e7ff;--ink:#10152d;--panel:#18264b}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -10%,#365a9a 0,#172449 42%,#090d20 100%);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#fff;overflow-x:hidden;padding:16px 0}.wrap{width:min(94vw,560px);text-align:center}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 8px}.logo{width:58px;height:58px;filter:drop-shadow(0 5px 14px #0008);flex:none}.brandcopy{text-align:left}.brandcopy h1{font-size:clamp(24px,6vw,36px);line-height:1;margin:0;letter-spacing:.4px}.brandcopy p{margin:5px 0 0;color:#b8d9ff;font-size:11px;font-weight:900;letter-spacing:3px}.tagline{margin:7px 0 14px;color:#d8e7ff;font-size:13px}.top{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 10px}.pill{background:#ffffff12;border:1px solid #ffffff2c;border-radius:13px;padding:8px 4px;font-size:12px;color:#dbe9ff}.pill b{display:block;font-size:17px;color:#fff;margin-top:2px}canvas{display:block;width:100%;aspect-ratio:4/5;max-height:68vh;background:linear-gradient(#101a3a,#17284b);border:2px solid #ffffff35;border-radius:20px;box-shadow:0 18px 60px #0008;touch-action:none}.progressbox{margin:10px 3px 0;text-align:left}.progressline{display:flex;justify-content:space-between;font-size:11px;color:#c7d9ff;margin-bottom:5px}.track{height:9px;border-radius:20px;background:#ffffff20;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#55dfff,#ffe082);border-radius:20px;transition:width .2s}.controls{display:flex;gap:9px;justify-content:center;margin-top:12px}.btn{border:0;border-radius:13px;padding:12px 14px;font-weight:900;font-size:14px;color:#14203c;background:linear-gradient(#ffe99b,#ffc94f);box-shadow:0 4px 0 #a96e16;cursor:pointer;touch-action:manipulation}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a96e16}.btn.secondary{background:linear-gradient(#a8efff,#56c9ef);box-shadow:0 4px 0 #247da3}.hint{font-size:11px;color:#aabbdc;margin:11px 0 0}.audio-controls{display:flex;justify-content:center;gap:8px;margin-top:9px;flex-wrap:wrap}.audio-controls .btn{font-size:11px;padding:8px 11px}.footer{font-size:10px;color:#7288b3;margin-top:8px;letter-spacing:1.5px;font-weight:800}#overlay{position:fixed;inset:0;display:grid;place-items:center;background:#050916c9;padding:20px;z-index:5}.panel{width:min(90vw,380px);background:linear-gradient(145deg,#20335e,#121d3b);border:1px solid #ffffff38;border-radius:24px;padding:24px 22px;text-align:center;box-shadow:0 20px 70px #000b}.panel h2{margin:0 0 8px;font-size:25px}.panel p{color:#d5e1f8;line-height:1.5;font-size:14px}.panel .small{font-size:11px;color:#9db4dc}.hidden{display:none!important}.levelbadge{display:inline-block;border:1px solid #ffdc7b66;color:#ffe49a;background:#ffdb6b16;border-radius:999px;padding:5px 12px;font-weight:900;font-size:12px;margin:5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="AK Productions logo">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1a8"/><stop offset=".55" stop-color="#ffc43d"/><stop offset="1" stop-color="#e88920"/></linearGradient></defs>
+      <path d="M50 3 91 26v48L50 97 9 74V26Z" fill="#101a39" stroke="url(#g)" stroke-width="5"/>
+      <path d="M50 12 83 31v38L50 88 17 69V31Z" fill="#1b315c" stroke="#70e7ff" stroke-width="1.5"/>
+      <path d="M25 67 43 29h8l18 38H58l-4-9H39l-4 9Zm17-18h8l-4-10Z" fill="url(#g)"/>
+      <path d="M61 29h9v15l12-15h11L78 47l15 20H82L70 51v16h-9Z" fill="#fff"/>
+      <circle cx="50" cy="8" r="3" fill="#fff"/><circle cx="50" cy="92" r="3" fill="#fff"/>
+    </svg>
+    <div class="brandcopy"><h1>AK Star Quest</h1><p>AK PRODUCTIONS</p></div>
+  </header>
+  <p class="tagline">Catch the stars • Dodge the bombs • Conquer 100 levels!</p>
+  <div class="top">
+    <div class="pill">SCORE<b id="score">0</b></div>
+    <div class="pill">LIVES<b id="lives">❤️❤️❤️</b></div>
+    <div class="pill">LEVEL<b id="level">1 / 100</b></div>
+    <div class="pill">BEST<b id="best">0</b></div>
+  </div>
+  <canvas id="game" width="400" height="500" aria-label="AK Star Quest game area"></canvas>
+  <div class="progressbox"><div class="progressline"><span id="progressLabel">LEVEL 1 PROGRESS</span><span id="progressCount">0 / 10 stars</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
+  <div class="controls"><button class="btn secondary" id="left">◀ LEFT</button><button class="btn" id="start">START GAME</button><button class="btn secondary" id="right">RIGHT ▶</button></div>
+  <div class="audio-controls"><button class="btn secondary" id="soundToggle">🔊 SOUND ON</button><button class="btn secondary" id="musicToggle">🎵 MUSIC ON</button></div>
+  <p class="hint">Move: ← → / A D • Mobile: drag the basket or hold the buttons. Boss danger every 10 levels!</p>
+  <div class="footer">A GAME BY AK PRODUCTIONS</div>
+</div>
+<div id="overlay"><div class="panel"><div class="levelbadge">100 LEVELS + ENDLESS MODE</div><h2>⭐ Ready, Star Hunter?</h2><p>Catch ⭐ stars to score and level up. Avoid 💣 bombs! Every 10 stars unlocks the next level. Can you reach Level 100?</p><p class="small">3 lives • Increasing speed • Boss battles every 10 levels • Sound effects & music</p><button class="btn" id="play">PLAY GAME</button></div></div>
+<script>
+(()=>{
+ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+ const $=id=>document.getElementById(id);
+ const scoreEl=$('score'),livesEl=$('lives'),levelEl=$('level'),bestEl=$('best'),overlay=$('overlay'),bar=$('bar'),progressLabel=$('progressLabel'),progressCount=$('progressCount');
+ const LEVELS=100,STARS_PER_LEVEL=10;
+ let best=Number(localStorage.getItem('akStarQuestBest')||0),basket={x:165,y:452,w:70,h:23},items=[],score=0,lives=3,playing=false,frame=0,keys={},pointer=false,level=1,levelNotice=0,bossLevels=new Set(),soundOn=true,musicOn=true,audio=null,musicTimer=null,musicStep=0;
+ bestEl.textContent=best;
+ const rand=(a,b)=>Math.random()*(b-a)+a;
+ const currentLevel=()=>Math.min(LEVELS,Math.floor(score/STARS_PER_LEVEL)+1);
+ function audioCtx(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC();}if(audio&&audio.state==='suspended')audio.resume();return audio;}
+ function tone(freq,duration=0.12,type='sine',volume=0.045){if(!soundOn)return;const a=audioCtx();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,a.currentTime);g.gain.exponentialRampToValueAtTime(0.001,a.currentTime+duration);o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+duration);}
+ function sfx(kind){if(kind==='catch'){tone(740,.08,'sine');setTimeout(()=>tone(990,.1,'sine'),55);}else if(kind==='bomb'){tone(150,.28,'sawtooth',.07);}else if(kind==='level'){tone(520,.12);setTimeout(()=>tone(680,.12),100);setTimeout(()=>tone(880,.18),200);}else if(kind==='boss'){tone(110,.35,'sawtooth',.06);setTimeout(()=>tone(82,.4,'sawtooth',.05),180);}else if(kind==='over'){tone(330,.2);setTimeout(()=>tone(220,.35),180);}}
+ function startMusic(){stopMusic();if(!musicOn)return;musicTimer=setInterval(()=>{if(!playing||!musicOn)return;const notes=[392,494,587,494,440,523,659,523];tone(notes[musicStep++%notes.length],.16,'triangle',.018);},260);}
+ function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+ function updateHud(){level=currentLevel();scoreEl.textContent=score;livesEl.textContent='❤️'.repeat(lives)+'♡'.repeat(3-lives);levelEl.textContent=level>=LEVELS&&score>=LEVELS*STARS_PER_LEVEL?'100+':level+' / 100';bestEl.textContent=best;let progress=score%STARS_PER_LEVEL;if(score>=LEVELS*STARS_PER_LEVEL)progress=STARS_PER_LEVEL;bar.style.width=(progress/STARS_PER_LEVEL*100)+'%';progressLabel.textContent=level>=100?'ENDLESS MODE':'LEVEL '+level+' PROGRESS';progressCount.textContent=progress+' / 10 stars';}
+ function reset(){basket.x=165;items=[];score=0;lives=3;frame=0;levelNotice=0;bossLevels=new Set();updateHud();playing=true;overlay.classList.add('hidden');startMusic();}
+ function spawn(){let lv=currentLevel();items.push({x:rand(20,380),y:-28,r:rand(12,17),speed:rand(2.0,3.0)+lv*.075,bomb:Math.random()<Math.min(.42,.16+lv*.0025),boss:false,spin:rand(0,6),drift:rand(-.35,.35)});}
+ function spawnBoss(lv){items.push({x:rand(55,345),y:-48,r:29,speed:2.2+lv*.045,bomb:true,boss:true,spin:0,drift:rand(-.55,.55)});sfx('boss');levelNotice=110;}
+ function drawBasket(){ctx.save();ctx.shadowColor='#55dfff';ctx.shadowBlur=14;ctx.fillStyle='#55dfff';ctx.beginPath();ctx.roundRect(basket.x,basket.y,basket.w,basket.h,8);ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#c9f8ff';ctx.fillRect(basket.x+8,basket.y+4,basket.w-16,5);ctx.fillStyle='#2586b2';ctx.fillRect(basket.x+5,basket.y+basket.h-5,basket.w-10,4);ctx.restore();}
+ function drawItem(o){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.sin(o.spin)*.15);ctx.font=`${o.r*2}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor=o.boss?'#d77bff':(o.bomb?'#ff5757':'#ffe47a');ctx.shadowBlur=o.boss?22:12;ctx.fillText(o.boss?'👾':(o.bomb?'💣':'⭐'),0,0);ctx.restore();}
+ function background(){ctx.clearRect(0,0,400,500);let lv=currentLevel();let hue=220-Math.min(55,lv*.5);let grad=ctx.createLinearGradient(0,0,0,500);grad.addColorStop(0,`hsl(${hue},55%,13%)`);grad.addColorStop(1,`hsl(${hue+10},52%,23%)`);ctx.fillStyle=grad;ctx.fillRect(0,0,400,500);for(let i=0;i<55;i++){let x=(i*83)%400,y=(i*47+frame*(.18+(i%3)*.08))%500;ctx.fillStyle=i%5===0?'#ffe9a777':'#ffffff55';ctx.fillRect(x,y,i%5===0?3:2,i%5===0?3:2);} }
+ function levelUp(){levelNotice=90;}
+ function end(){playing=false;stopMusic();sfx('over');if(score>best){best=score;localStorage.setItem('akStarQuestBest',best);bestEl.textContent=best;}overlay.innerHTML=`<div class="panel"><div class="levelbadge">AK PRODUCTIONS</div><h2>Game Over! 💫</h2><p>Your score: <b>${score}</b><br>Level reached: <b>${currentLevel()}</b><br>Best score: <b>${best}</b></p><button class="btn" id="again">PLAY AGAIN</button></div>`;overlay.classList.remove('hidden');$('again').onclick=start;}
+ function update(){if(!playing)return;frame++;background();let lv=currentLevel();let interval=Math.max(13,48-Math.floor(lv*.34));if(frame%interval===0)spawn();if(lv%10===0&&!bossLevels.has(lv)){bossLevels.add(lv);spawnBoss(lv);}if(keys.ArrowLeft||keys.a||keys.A)basket.x-=5.5;if(keys.ArrowRight||keys.d||keys.D)basket.x+=5.5;basket.x=Math.max(0,Math.min(400-basket.w,basket.x));drawBasket();
+  for(let i=items.length-1;i>=0;i--){let o=items[i];o.y+=o.speed;o.x+=o.drift;o.spin+=.04;drawItem(o);if(o.y+o.r>basket.y&&o.y-o.r<basket.y+basket.h&&o.x>basket.x-8&&o.x<basket.x+basket.w+8){if(o.bomb){lives-=o.boss?2:1;sfx('bomb');updateHud();if(lives<=0){end();return;}}else{let oldLevel=currentLevel();score++;sfx('catch');updateHud();if(currentLevel()>oldLevel){levelUp();sfx('level');}}items.splice(i,1);}else if(o.y>525)items.splice(i,1);}
+  if(levelNotice>0){ctx.save();ctx.fillStyle='#ffe89a';ctx.textAlign='center';ctx.font='bold 28px system-ui';ctx.shadowColor='#000';ctx.shadowBlur=8;ctx.fillText(currentLevel()>100?'ENDLESS MODE':(currentLevel()%10===0?'👾 BOSS LEVEL '+currentLevel():'LEVEL '+currentLevel()+'!'),200,190);ctx.restore();levelNotice--;}
+  requestAnimationFrame(update);
+ }
+ function start(){reset();requestAnimationFrame(update)}
+ $('play').onclick=start;$('start').onclick=start;
+ $('soundToggle').onclick=()=>{soundOn=!soundOn;$('soundToggle').textContent=soundOn?'🔊 SOUND ON':'🔇 SOUND OFF';if(soundOn)tone(660,.1);};
+ $('musicToggle').onclick=()=>{musicOn=!musicOn;$('musicToggle').textContent=musicOn?'🎵 MUSIC ON':'🎵 MUSIC OFF';if(musicOn&&playing)startMusic();else stopMusic();};
+ document.addEventListener('keydown',e=>{keys[e.key]=true;if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault()});document.addEventListener('keyup',e=>keys[e.key]=false);
+ function moveFromEvent(e){const r=canvas.getBoundingClientRect();basket.x=((e.clientX-r.left)/r.width)*400-basket.w/2;basket.x=Math.max(0,Math.min(400-basket.w,basket.x));}
+ canvas.addEventListener('pointerdown',e=>{pointer=true;canvas.setPointerCapture(e.pointerId);moveFromEvent(e)});canvas.addEventListener('pointermove',e=>{if(pointer)moveFromEvent(e)});canvas.addEventListener('pointerup',()=>pointer=false);canvas.addEventListener('pointercancel',()=>pointer=false);
+ function hold(id,key){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));}
+ hold('left','ArrowLeft');hold('right','ArrowRight');background();drawBasket();updateHud();
+})();
+</script>
+</body>
+</html>
